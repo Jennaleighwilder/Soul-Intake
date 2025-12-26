@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soul Work Intake - Amanda</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #1a1625 0%, #2d1b4e 50%, #1a1625 100%);
+      min-height: 100vh;
+      color: #e8dff5;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 25% 75%, rgba(147, 51, 234, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 75% 25%, rgba(168, 85, 247, 0.12) 0%, transparent 50%);
+      pointer-events: none;
+      animation: breathe 15s ease-in-out infinite;
+    }
+    
+    @keyframes breathe {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+    
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .header {
+      text-align: center;
+      padding: 60px 30px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 20px;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      box-shadow: 
+        0 15px 50px rgba(138, 43, 226, 0.2),
+        inset 0 0 80px rgba(168, 85, 247, 0.03);
+      margin-bottom: 50px;
+    }
+    
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3em;
+      font-weight: 300;
+      background: linear-gradient(135deg, #d8b4fe, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+    
+    .subtitle {
+      font-size: 1.1em;
+      color: #c4b5fd;
+      font-weight: 300;
+      letter-spacing: 1px;
+      opacity: 0.9;
+      margin-bottom: 25px;
+    }
+    
+    .intro {
+      font-size: 1em;
+      line-height: 1.7;
+      color: #ddd6fe;
+      opacity: 0.85;
+      max-width: 650px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+    
+    .section {
+      margin: 40px 0;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 0.6s ease forwards;
+    }
+    
+    .section:nth-child(2) { animation-delay: 0.1s; }
+    .section:nth-child(3) { animation-delay: 0.2s; }
+    .section:nth-child(4) { animation-delay: 0.3s; }
+    .section:nth-child(5) { animation-delay: 0.4s; }
+    .section:nth-child(6) { animation-delay: 0.5s; }
+    .section:nth-child(7) { animation-delay: 0.6s; }
+    .section:nth-child(8) { animation-delay: 0.7s; }
+    .section:nth-child(9) { animation-delay: 0.8s; }
+    .section:nth-child(10) { animation-delay: 0.9s; }
+    .section:nth-child(11) { animation-delay: 1s; }
+    .section:nth-child(12) { animation-delay: 1.1s; }
+    .section:nth-child(13) { animation-delay: 1.2s; }
+    .section:nth-child(14) { animation-delay: 1.3s; }
+    .section:nth-child(15) { animation-delay: 1.4s; }
+    .section:nth-child(16) { animation-delay: 1.5s; }
+    .section:nth-child(17) { animation-delay: 1.6s; }
+    
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .section-header {
+      padding: 25px 30px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), rgba(147, 51, 234, 0.04));
+      border-radius: 15px 15px 0 0;
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-bottom: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .section-header:hover {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(147, 51, 234, 0.06));
+    }
+    
+    .section.active .section-header {
+      border-left: 3px solid #a855f7;
+    }
+    
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6em;
+      font-weight: 400;
+      color: #ddd6fe;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.5px;
+    }
+    
+    .section-number {
+      font-size: 0.75em;
+      color: #a855f7;
+      font-weight: 600;
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .expand-icon {
+      margin-left: auto;
+      color: #a855f7;
+      font-size: 1em;
+      transition: transform 0.3s ease;
+    }
+    
+    .section.active .expand-icon {
+      transform: rotate(180deg);
+    }
+    
+    .section-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-top: none;
+      border-radius: 0 0 15px 15px;
+    }
+    
+    .section.active .section-content {
+      max-height: 4000px;
+    }
+    
+    .section-inner {
+      padding: 35px 30px;
+    }
+    
+    .question-group {
+      margin-bottom: 30px;
+    }
+    
+    .question-group:last-child {
+      margin-bottom: 0;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 400;
+      color: #ddd6fe;
+      font-size: 1.05em;
+      line-height: 1.6;
+    }
+    
+    textarea {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      background: rgba(0, 0, 0, 0.3);
+      color: #e8dff5;
+      border-radius: 10px;
+      font-size: 0.98em;
+      font-family: 'Montserrat', sans-serif;
+      resize: vertical;
+      min-height: 110px;
+      transition: all 0.3s ease;
+      line-height: 1.6;
+    }
+    
+    textarea:focus {
+      outline: none;
+      border-color: #a855f7;
+      background: rgba(0, 0, 0, 0.5);
+      box-shadow: 
+        0 0 15px rgba(168, 85, 247, 0.2),
+        inset 0 0 15px rgba(168, 85, 247, 0.03);
+    }
+    
+    textarea::placeholder {
+      color: rgba(221, 214, 254, 0.3);
+      font-style: italic;
+    }
+    
+    .divider {
+      text-align: center;
+      margin: 60px 0;
+      position: relative;
+    }
+    
+    .divider::before,
+    .divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 40%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.4), transparent);
+    }
+    
+    .divider::before { left: 0; }
+    .divider::after { right: 0; }
+    
+    .divider-symbol {
+      font-size: 1.5em;
+      color: rgba(168, 85, 247, 0.5);
+      animation: glow 3s ease-in-out infinite;
+    }
+    
+    @keyframes glow {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+    }
+    
+    .note {
+      background: rgba(168, 85, 247, 0.06);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 12px;
+      padding: 25px;
+      margin: 50px 0;
+      text-align: center;
+      font-style: italic;
+      color: #ddd6fe;
+      line-height: 1.7;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 50px 30px;
+      margin-top: 70px;
+      border-top: 1px solid rgba(168, 85, 247, 0.2);
+      color: rgba(221, 214, 254, 0.5);
+      font-weight: 300;
+      font-size: 0.95em;
+    }
+    
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(168, 85, 247, 0.2);
+      z-index: 1000;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #a855f7, #9333ea);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2em; }
+      .subtitle { font-size: 1em; }
+      .section-title { font-size: 1.3em; }
+      .header { padding: 50px 25px; }
+      .section-inner { padding: 25px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  
+  <div class="container">
+    <div class="header">
+      <h1>Deep Dive Soul Work Intake</h1>
+      <p class="subtitle">For Amanda</p>
+      <p class="intro">These questions help me see where you're at—energetically, financially, emotionally, spiritually. I need to understand how you love, how you protect yourself, where your energy goes, and what's actually trying to shift. Be honest. This is how I can give you something that actually works.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">1.</span>
+          Who You Are vs. Who You Present
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>When you describe yourself to clients/the world, which parts feel totally true and which parts feel like shorthand or branding?</label>
+            <textarea placeholder="Sacred Rebel, Transformation Doula, Soul Guide... what's authentic versus what's packaging?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What aspects of who you are feel earned through lived experience versus discovered intuitively?</label>
+            <textarea placeholder="What came from doing the work versus what came as knowing?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>Where do you feel most at home in yourself? Where do you still feel like you're performing or translating?</label>
+            <textarea placeholder="When the performance stops, who are you?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>When you imagine being fully seen, what do you hope gets recognized that usually doesn't?</label>
+            <textarea placeholder="The thing you want people to get about you that they miss..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">2.</span>
+          How You Actually Love & Connect
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>What makes you feel deeply connected to another person—really connected, not just energetically aligned?</label>
+            <textarea placeholder="What creates real intimacy for you?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What makes you feel unseen, misunderstood, or energetically out of sync in relationships?</label>
+            <textarea placeholder="When does connection start to feel off?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>In close relationships, what do you naturally do?</label>
+            <textarea placeholder="Hold space? Lead the healing? Attune and adapt? Keep independence? Withdraw to recalibrate?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>When connection feels strained or threatened, what's your first move?</label>
+            <textarea placeholder="What do you do before you even think about it?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What would someone need to understand about your past to really get how you connect now?</label>
+            <textarea placeholder="The backstory that explains your relational patterns..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">3.</span>
+          Where You Hurt & How You Protect
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>When you're hurt or disappointed, what happens internally before you say or do anything?</label>
+            <textarea placeholder="The immediate reaction before you process..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What kind of hurt stays with you the longest?</label>
+            <textarea placeholder="The wounds that don't heal as fast as they should..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What parts of yourself do you protect most fiercely?</label>
+            <textarea placeholder="The thing you guard without even meaning to..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What do people rarely understand about how deeply you feel or process things?</label>
+            <textarea placeholder="The depth that's invisible to most people..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">4.</span>
+          Energy, Money & Time Reality Check
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>Where does your energy flow most naturally right now—and where does it leak or get scattered?</label>
+            <textarea placeholder="What fills you up versus what drains you or spreads you too thin?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>How do you actually feel about money in your life right now?</label>
+            <textarea placeholder="Be brutally honest: safe, anxious, empowered, stressed, neutral, conflicted..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What's your relationship with money as energetic exchange versus money as survival?</label>
+            <textarea placeholder="Where does the spiritual meet the practical reality of needing to pay bills?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>How does time feel right now?</label>
+            <textarea placeholder="Aligned with your rhythm? Pulled in too many directions? Stretched? Behind?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>If you treated your energy, time, and capacity as genuinely sacred—what would you stop doing immediately?</label>
+            <textarea placeholder="What's taking resources that shouldn't be?"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider">
+      <span class="divider-symbol">✦</span>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">5.</span>
+          Your Roles & What They Cost
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>What roles define your life right now?</label>
+            <textarea placeholder="Healer, guide, partner, mother, business owner, transformation doula... all of them."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>Which roles actually nourish you versus which ones feel heavy or draining?</label>
+            <textarea placeholder="Be specific. Which identities give energy, which ones take it?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>Which roles feel outdated or misaligned with where you're trying to go?</label>
+            <textarea placeholder="What are you outgrowing that you haven't let go of yet?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>Who are you when nobody needs anything from you—no clients, no readings, no healing work?</label>
+            <textarea placeholder="The you underneath all the service..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What part of you wants expression that your current structure doesn't have room for?</label>
+            <textarea placeholder="The thing trying to emerge that can't land yet..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">6.</span>
+          Where You Loop Even With Awareness
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>Where do you notice yourself stuck or looping even though you're totally aware of it?</label>
+            <textarea placeholder="The pattern that awareness hasn't fixed yet..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What feels harder than it should be at this stage of your work and evolution?</label>
+            <textarea placeholder="The thing that should be easier by now but isn't..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What do you tend to over-trust—your intuition, effort, timing, other people, yourself?</label>
+            <textarea placeholder="Where does trust become a blind spot?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What do you avoid sitting with for too long?</label>
+            <textarea placeholder="The discomfort you move away from instead of through..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">7.</span>
+          How You Actually Receive Information
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>When you're seeing/sensing/reading someone, how does the information actually come through?</label>
+            <textarea placeholder="Images? Knowing? Body sensations? Downloads? Voices? Energy signatures? Be specific about your actual process..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What's the difference between when you're truly channeling versus when you're interpreting or filling in gaps?</label>
+            <textarea placeholder="You know the difference. What does real transmission feel like versus mental construction?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>When you see "multidimensional probabilities" or timelines—what are you actually perceiving?</label>
+            <textarea placeholder="Not the metaphor. The actual experience. What shows up? How do you track it?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What's your relationship with what you call Source/God/Divine/Higher Intelligence?</label>
+            <textarea placeholder="Is it partnership? Surrender? Dialogue? Service? How does that connection actually work for you?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>When you're in full flow with your gifts, what becomes possible that isn't possible otherwise?</label>
+            <textarea placeholder="What can you do/see/access in that state that you can't when you're not plugged in?"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">8.</span>
+          Your Gifts & Where They Get Complicated
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>What are you genuinely gifted at that you know is real—not ego, not branding, just truth?</label>
+            <textarea placeholder="The actual magic. What you can DO that most people can't..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>When does the seeing/sensing/channeling become too much or feel like a burden?</label>
+            <textarea placeholder="When does the gift become heavy? When do you wish you could turn it off?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What do you see in people that they're not ready to hear yet—and how do you navigate that?</label>
+            <textarea placeholder="The thing you know but can't say because timing isn't right..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>Where do you notice yourself dimming your gifts or hiding how much you actually see?</label>
+            <textarea placeholder="When do you downplay it? Who can handle the full extent of what you perceive and who can't?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>How do you feel about being "the one who helps others" when you need help yourself?</label>
+            <textarea placeholder="What happens when the channel needs clearing? When the guide needs guidance?"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">9.</span>
+          Your Spiritual Practice & Energetic Reality
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>What actually keeps you clear and connected versus what you think you "should" be doing?</label>
+            <textarea placeholder="What practices actually work for YOU—not what looks spiritual or sounds good?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>How do you clear yourself after working with clients or heavy energy?</label>
+            <textarea placeholder="What's your real energetic hygiene practice? What actually works versus what you skip?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>When you're energetically compromised or taking on other people's stuff, what are the signs?</label>
+            <textarea placeholder="How do you know when you're carrying what isn't yours?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What's your relationship with your own shadow work versus the shadow work you do with clients?</label>
+            <textarea placeholder="Where are you in your own process? What are you still integrating?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>If you had ZERO clients for 3 months but all your bills were paid—what would you do with your gifts?</label>
+            <textarea placeholder="What wants to come through that the hustle doesn't have room for?"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider">
+      <span class="divider-symbol">✦</span>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">10.</span>
+          What's Shifting Under the Surface
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>What's currently becoming in you—and what's unbecoming?</label>
+            <textarea placeholder="What's arriving and what's leaving?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What do you sense wants to shift but hasn't fully formed yet?</label>
+            <textarea placeholder="The thing that's trying to emerge..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>If you trusted yourself completely—no fear, no scarcity—what would you move toward?</label>
+            <textarea placeholder="What would you do if trust wasn't the issue?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What's waiting for a decision from you that you keep postponing?</label>
+            <textarea placeholder="The choice you know you need to make..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">11.</span>
+          Business & Sustainability Truth
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>What's actually working in your business/offerings right now?</label>
+            <textarea placeholder="What's bringing in money, energy, or momentum?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What are you doing that doesn't feel sustainable but you keep doing anyway?</label>
+            <textarea placeholder="The hustle, the discount codes, the energy output that's not matching return..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>If you could streamline to only your most potent offerings, what would you keep?</label>
+            <textarea placeholder="If you cut everything that doesn't truly work, what's left?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What would make this work feel less like hustle and more like flow?</label>
+            <textarea placeholder="What needs to change structurally, not just energetically?"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">12.</span>
+          The Real Truth
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>What feels risky to admit out loud about where you are right now?</label>
+            <textarea placeholder="The thing you're scared to say..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What do you already know but haven't integrated or acted on yet?</label>
+            <textarea placeholder="The truth you're aware of but not living..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What would change if you let yourself be completely seen in this process?</label>
+            <textarea placeholder="If you dropped all performance and protection..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>If this work could name one thing you've been circling but haven't landed on yet—what would you want it to be?</label>
+            <textarea placeholder="The question underneath everything else..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">13.</span>
+          Beyond the Myth: Your Actual Ground
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>What spiritual or personal story do you rely on that might be protecting you from a more uncomfortable truth?</label>
+            <textarea placeholder="What narrative are you married to? What would destabilize if you released it?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>Where in your practice have you confused *sensation* for *truth*?</label>
+            <textarea placeholder="Where does the feeling of depth mask an avoidance of simplicity?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What do you *actually know* versus what you *believe fiercely*?</label>
+            <textarea placeholder="Not what feels sacred, but what is demonstrably, undeniably true in your direct experience."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>If you dropped the language of "lightwork," "frequencies," and "channeling" for one day—how would you describe your experience?</label>
+            <textarea placeholder="Strip the lexicon. What remains?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What is the oldest, most stubborn pattern you return to when you are un-led, un-guided, and utterly alone?</label>
+            <textarea placeholder="The core algorithm of your being when no one is watching, not even Spirit."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What are you afraid this work will actually reveal that you've been spiritually bypassing?</label>
+            <textarea placeholder="Name the shadow you've been dressing in light."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">14.</span>
+          Cost Accounting & Hidden Economics
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>Who pays the price for you staying exactly as you are right now?</label>
+            <textarea placeholder="People, systems, relationships, future versions of you. Name them."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What benefit do you quietly receive from a pattern you claim you want to end?</label>
+            <textarea placeholder="Protection? Attention? Permission to avoid something harder? Be specific."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What would you actually lose if your main struggle disappeared tomorrow?</label>
+            <textarea placeholder="Identity? Meaning? A reason people need you? The familiar gravity of your story?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>Who would be destabilized if you changed faster than they expected?</label>
+            <textarea placeholder="Whose stability depends on you staying in your current role?"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">15.</span>
+          Insight Without Integration
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>What do you understand intellectually that you consistently fail to embody?</label>
+            <textarea placeholder="The teaching you give others but don't live yourself..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>Where has "knowing better" replaced actually changing behavior?</label>
+            <textarea placeholder="Where does awareness become a hiding place instead of a catalyst?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>Which realizations make you feel powerful without requiring risk or sacrifice?</label>
+            <textarea placeholder="What insight gives you the high without the work?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What would someone observing your life say you *actually* value—regardless of what you say you value?</label>
+            <textarea placeholder="Based on time, money, attention, energy—what does your behavior reveal?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What pattern keeps repeating even after you've "worked on it"?</label>
+            <textarea placeholder="The loop that survives every modality, every breakthrough, every commitment to change..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">16.</span>
+          How Others Actually Experience You
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>What feedback do you receive repeatedly that you tend to dismiss or reinterpret?</label>
+            <textarea placeholder="What do people keep trying to tell you that you keep explaining away?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What do people rely on you for that you did not consciously choose?</label>
+            <textarea placeholder="The role that got assigned to you, not the one you picked..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>When people feel hurt by you, what do they usually say the reason is?</label>
+            <textarea placeholder="Not your intent—their actual experience. What's the pattern?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What pattern shows up across clients, partners, and close relationships—whether you like it or not?</label>
+            <textarea placeholder="The thing that repeats regardless of context or your efforts to change it..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <span class="section-number">17.</span>
+          Final Calibration
+          <span class="expand-icon">▼</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="section-inner">
+          <div class="question-group">
+            <label>If this intake were wrong about you, where would it most likely be wrong?</label>
+            <textarea placeholder="Where is this process most likely to miss the mark or misread you?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What part of yourself do you most want this process to *not* see clearly?</label>
+            <textarea placeholder="The territory you'd prefer stays unmapped..."></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What would genuinely change if this work named the pattern you're avoiding?</label>
+            <textarea placeholder="If the unsaid got said—what falls apart? What becomes possible?"></textarea>
+          </div>
+          
+          <div class="question-group">
+            <label>What truth would make this process uncomfortable instead of affirming?</label>
+            <textarea placeholder="The feedback that would sting rather than soothe..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      Be as raw and honest as you can. This isn't about looking spiritual or having it all together. This is about seeing the real patterns so we can work with what's actually true—not what sounds good.
+    </div>
+
+    <div class="footer">
+      <button id="exportBtn" class="export-btn">Generate Completion Email</button>
+      <p style="margin-top: 20px;">Your answers save automatically as you type.</p>
+      <p style="margin-top: 15px; opacity: 0.7;">This intake is designed to reflect patterns and possibilities, not assign meaning or direction.</p>
+    </div>
+  </div>
+
+  <style>
+    .export-btn {
+      background: linear-gradient(135deg, #a855f7, #9333ea);
+      color: #fff;
+      border: none;
+      padding: 16px 40px;
+      font-size: 1.1em;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 20px rgba(168, 85, 247, 0.3);
+    }
+    
+    .export-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 30px rgba(168, 85, 247, 0.5);
+    }
+    
+    .completion-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .completion-content {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(147, 51, 234, 0.1));
+      border: 2px solid rgba(168, 85, 247, 0.4);
+      border-radius: 20px;
+      padding: 50px;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(138, 43, 226, 0.4);
+    }
+    
+    .completion-content h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5em;
+      color: #d8b4fe;
+      margin-bottom: 20px;
+    }
+    
+    .completion-content p {
+      color: #ddd6fe;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+    
+    .close-modal {
+      background: rgba(168, 85, 247, 0.2);
+      color: #a855f7;
+      border: 1px solid #a855f7;
+      padding: 12px 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      transition: all 0.3s ease;
+    }
+    
+    .close-modal:hover {
+      background: rgba(168, 85, 247, 0.3);
+    }
+  </style>
+
+  <div id="completionModal" class="completion-modal">
+    <div class="completion-content">
+      <h2>The Portal Is Complete</h2>
+      <p>Your responses have been gathered. Check your email client for a pre-filled message to send to Jennifer.</p>
+      <p style="font-size: 0.9em; opacity: 0.8;">All answers remain saved in your browser. You can return anytime to review or revise.</p>
+      <button class="close-modal" onclick="closeModal()">Return to Form</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleSection(header) {
+      const section = header.parentElement;
+      section.classList.toggle('active');
+      updateProgress();
+    }
+    
+    function updateProgress() {
+      const sections = document.querySelectorAll('.section');
+      const activeSections = document.querySelectorAll('.section.active');
+      const progress = (activeSections.length / sections.length) * 100;
+      document.getElementById('progressFill').style.width = `${progress}%`;
+    }
+    
+    function closeModal() {
+      document.getElementById('completionModal').style.display = 'none';
+    }
+    
+    function exportResponses() {
+      const textareas = document.querySelectorAll('textarea');
+      const labels = document.querySelectorAll('label');
+      let emailBody = 'SOUL WORK INTAKE - AMANDA\n';
+      emailBody += '═'.repeat(60) + '\n\n';
+      
+      textareas.forEach((textarea, index) => {
+        const answer = textarea.value.trim();
+        if (answer) {
+          const question = labels[index].textContent;
+          emailBody += `Q: ${question}\n\nA: ${answer}\n\n`;
+          emailBody += '─'.repeat(60) + '\n\n';
+        }
+      });
+      
+      const subject = 'Soul Work Intake - Amanda [COMPLETED]';
+      const mailtoLink = `mailto:jenniferleighwilder@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+      
+      window.location.href = mailtoLink;
+      
+      // Show completion modal
+      document.getElementById('completionModal').style.display = 'flex';
+    }
+    
+    document.getElementById('exportBtn').addEventListener('click', exportResponses);
+    
+    // Auto-save functionality
+    const textareas = document.querySelectorAll('textarea');
+    textareas.forEach((textarea, index) => {
+      const saved = localStorage.getItem(`amanda_intake_q${index}`);
+      if (saved) textarea.value = saved;
+      
+      textarea.addEventListener('input', (e) => {
+        localStorage.setItem(`amanda_intake_q${index}`, e.target.value);
+      });
+    });
+    
+    // Smooth scroll on expand
+    document.querySelectorAll('.section-header').forEach(header => {
+      header.addEventListener('click', () => {
+        setTimeout(() => {
+          header.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+      });
+    });
+  </script>
+</body>
+</html>
